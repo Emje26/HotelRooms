@@ -1,0 +1,76 @@
+<div class="filters-panel">
+  <h3 class="filters-title">Filtres</h3>
+
+  <%= form_with url: search_path, method: :get, class: "filters-form", data: { controller: "search" } do |f| %>
+    <!-- Prix -->
+    <div class="filter-group">
+      <label class="filter-label">Prix par nuit</label>
+      <div class="filter-range">
+        <%= f.number_field :min_price, value: params[:min_price], placeholder: "Min €", class: "form-control form-control-sm" %>
+        <span class="range-separator">-</span>
+        <%= f.number_field :max_price, value: params[:max_price], placeholder: "Max €", class: "form-control form-control-sm" %>
+      </div>
+    </div>
+
+    <!-- Type de chambre -->
+    <div class="filter-group">
+      <label class="filter-label">Type d'hébergement</label>
+      <div class="filter-checkboxes">
+        <% Room.room_types.keys.each do |room_type| %>
+          <label class="filter-checkbox">
+            <%= check_box_tag "room_types[]", room_type, params[:room_types]&.include?(room_type) %>
+            <span><%= I18n.t("enums.room.room_type.#{room_type}", default: room_type.humanize) %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Capacité -->
+    <div class="filter-group">
+      <label class="filter-label">Capacité</label>
+      <%= f.select :guests, options_for_select((1..10).map { |n| ["#{n} personne#{'s' if n > 1}", n] }, params[:guests]), { include_blank: "Tous" }, class: "form-control" %>
+    </div>
+
+    <!-- Équipements -->
+    <div class="filter-group">
+      <label class="filter-label">Équipements</label>
+      <div class="filter-checkboxes">
+        <% Amenity.all.each do |amenity| %>
+          <label class="filter-checkbox">
+            <%= check_box_tag "amenities[]", amenity.id, params[:amenities]&.include?(amenity.id.to_s) %>
+            <span><%= amenity.name %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Accessibilité Handicapés -->
+    <div class="filter-group">
+      <label class="filter-label">Accessibilité</label>
+      <div class="filter-checkboxes">
+        <label class="filter-checkbox">
+          <%= check_box_tag "accessibility", "true", params[:accessibility] == "true" %>
+          <span>♿ Accessible aux personnes handicapées</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Étoiles -->
+    <div class="filter-group">
+      <label class="filter-label">Catégorie d'hôtel</label>
+      <div class="filter-stars">
+        <% (1..5).each do |stars| %>
+          <label class="filter-star">
+            <%= check_box_tag "stars[]", stars, params[:stars]&.include?(stars.to_s) %>
+            <span><%= "⭐" * stars %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <%= f.submit "Appliquer", class: "btn btn-primary btn-block" %>
+      <%= link_to "Réinitialiser", search_path, class: "btn btn-outline btn-block" %>
+    </div>
+  <% end %>
+</div>

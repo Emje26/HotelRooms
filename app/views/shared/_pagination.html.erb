@@ -1,0 +1,6 @@
+<%# Pagination partial using Pagy %>
+<% if @pagy && @pagy.pages > 1 %>
+  <nav class="pagination" aria-label="Pagination">
+    <%== pagy_nav(@pagy) %>
+  </nav>
+<% end %>

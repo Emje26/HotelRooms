@@ -1,0 +1,31 @@
+<article class="review-item">
+  <div class="review-header">
+    <div class="review-author">
+      <span class="author-avatar"><%= review.user.initials %></span>
+      <div class="author-info">
+        <span class="author-name"><%= review.user.full_name %></span>
+        <span class="review-date"><%= time_ago_in_words(review.created_at) %></span>
+      </div>
+    </div>
+    <div class="review-rating">
+      <span class="stars"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
+    </div>
+  </div>
+
+  <% if review.title.present? %>
+    <h4 class="review-title"><%= review.title %></h4>
+  <% end %>
+
+  <% if review.content.present? %>
+    <p class="review-content"><%= review.content %></p>
+  <% end %>
+
+  <% if logged_in? && review.user == current_user %>
+    <div class="review-actions">
+      <%= button_to "Supprimer", review_path(review),
+          method: :delete,
+          class: "btn btn-sm btn-outline-danger",
+          data: { confirm: "Supprimer cet avis ?" } %>
+    </div>
+  <% end %>
+</article>

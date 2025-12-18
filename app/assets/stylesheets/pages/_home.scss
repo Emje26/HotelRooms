@@ -1,0 +1,256 @@
+// Home page styles
+
+.hero {
+  background: transparent;
+  color: $color-white;
+  padding: $spacing-16 0;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-8 0;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-6 0;
+  }
+}
+
+.hero-fullscreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  text-align: center;
+  margin-bottom: $spacing-10;
+
+  h1 {
+    color: $color-white;
+    margin-bottom: $spacing-4;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  p {
+    font-size: $font-size-xl;
+    opacity: 0.9;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: $font-size-base;
+    }
+  }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: $spacing-8;
+
+  h1, h2 {
+    color: $color-white;
+    margin-bottom: $spacing-2;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  p {
+    color: $color-white;
+    opacity: 0.9;
+  }
+}
+
+.section {
+  padding: $spacing-16 0;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-10 0;
+  }
+}
+
+.section-gray {
+  background-color: $color-gray-50;
+}
+
+// Grids
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-6;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: $spacing-4;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.city-card {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  padding: $spacing-6;
+  text-align: center;
+  box-shadow: $shadow-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+
+  h3 {
+    font-size: $font-size-base;
+    margin-bottom: $spacing-1;
+  }
+
+  span {
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-6;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  text-align: center;
+  padding: $spacing-6;
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: $spacing-4;
+  }
+
+  h3 {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-2;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: $color-gray-600;
+  }
+}
+
+// Empty state
+.empty-state {
+  text-align: center;
+  padding: $spacing-16 0;
+
+  p {
+    color: $color-gray-500;
+    margin-bottom: $spacing-4;
+  }
+}
+
+// Flash messages
+.flash-messages {
+  position: fixed;
+  top: $spacing-4;
+  right: $spacing-4;
+  z-index: $z-fixed;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-4;
+  padding: $spacing-4 $spacing-5;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  min-width: 300px;
+  animation: slideIn $transition-base;
+
+  &.fade-out {
+    animation: slideOut $transition-base forwards;
+  }
+}
+
+.alert-success {
+  background-color: lighten($color-success, 45%);
+  border: 1px solid lighten($color-success, 30%);
+  color: darken($color-success, 20%);
+}
+
+.alert-danger {
+  background-color: lighten($color-danger, 35%);
+  border: 1px solid lighten($color-danger, 20%);
+  color: darken($color-danger, 15%);
+}
+
+.alert-warning {
+  background-color: lighten($color-warning, 40%);
+  border: 1px solid lighten($color-warning, 25%);
+  color: darken($color-warning, 25%);
+}
+
+.alert-info {
+  background-color: lighten($color-info, 45%);
+  border: 1px solid lighten($color-info, 30%);
+  color: darken($color-info, 20%);
+}
+
+.alert-close {
+  font-size: $font-size-xl;
+  opacity: 0.5;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}

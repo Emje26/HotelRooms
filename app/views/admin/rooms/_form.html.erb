@@ -1,0 +1,90 @@
+<%= form_with model: [:admin, room], class: "admin-form" do |f| %>
+  <% if room.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% room.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-section">
+    <h3>Informations générales</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :hotel_id, "Hôtel" %>
+        <%= f.collection_select :hotel_id, Hotel.all, :id, :name, { prompt: "Sélectionner un hôtel" }, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :name, "Nom" %>
+        <%= f.text_field :name, class: "form-control", required: true %>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :room_type, "Type de chambre" %>
+        <%= f.select :room_type, Room.room_types.keys.map { |t| [t("room.type.#{t}"), t] }, {}, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :capacity, "Capacité" %>
+        <%= f.number_field :capacity, class: "form-control", min: 1, max: 10, required: true %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description, "Description" %>
+      <%= f.text_area :description, class: "form-control", rows: 4 %>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Tarification</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :price_per_night, "Prix par nuit (€)" %>
+        <%= f.number_field :price_per_night, class: "form-control", min: 0, step: 0.01, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :size_sqm, "Surface (m²)" %>
+        <%= f.number_field :size_sqm, class: "form-control", min: 0 %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Équipements</h3>
+
+    <div class="amenities-grid">
+      <% Amenity.all.each do |amenity| %>
+        <label class="amenity-checkbox">
+          <%= check_box_tag "room[amenity_ids][]", amenity.id, room.amenity_ids.include?(amenity.id), id: "amenity_#{amenity.id}" %>
+          <span class="amenity-label">
+            <i class="<%= amenity.icon %>"></i>
+            <%= amenity.name %>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Paramètres</h3>
+
+    <div class="form-check">
+      <%= f.check_box :active, class: "form-check-input" %>
+      <%= f.label :active, "Active", class: "form-check-label" %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= link_to "Annuler", admin_rooms_path, class: "btn btn-outline" %>
+    <%= f.submit room.persisted? ? "Mettre à jour" : "Créer", class: "btn btn-primary" %>
+  </div>
+<% end %>

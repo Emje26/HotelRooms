@@ -1,0 +1,51 @@
+// Pagination styles
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: $spacing-8;
+
+  nav {
+    display: flex;
+    gap: $spacing-1;
+  }
+
+  a, span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 $spacing-3;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    border-radius: $radius-md;
+    transition: all $transition-fast;
+  }
+
+  a {
+    color: $color-gray-600;
+    border: 1px solid $color-gray-300;
+
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+  }
+
+  span.current {
+    background-color: $color-primary;
+    color: $color-white;
+    border: 1px solid $color-primary;
+  }
+
+  span.gap {
+    color: $color-gray-400;
+    border: none;
+  }
+
+  .disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

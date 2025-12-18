@@ -1,0 +1,43 @@
+- content_for :title, "Inscription"
+
+section.auth-section
+  .container
+    .auth-card
+      h1 Créer un compte
+
+      == render "shared/errors", object: @user
+
+      = form_with model: @user, url: registration_path, class: "auth-form" do |f|
+        .form-row
+          .form-group
+            = f.label :first_name, "Prénom"
+            = f.text_field :first_name, class: "form-control", required: true, autofocus: true
+
+          .form-group
+            = f.label :last_name, "Nom"
+            = f.text_field :last_name, class: "form-control", required: true
+
+        .form-group
+          = f.label :email, "Email"
+          = f.email_field :email, class: "form-control", required: true
+
+        .form-group
+          = f.label :phone, "Téléphone (optionnel)"
+          = f.telephone_field :phone, class: "form-control", placeholder: "+33 6 00 00 00 00"
+
+        .form-group
+          = f.label :password, "Mot de passe"
+          = f.password_field :password, class: "form-control", required: true, minlength: 6
+          small.form-hint Minimum 6 caractères
+
+        .form-group
+          = f.label :password_confirmation, "Confirmer le mot de passe"
+          = f.password_field :password_confirmation, class: "form-control", required: true
+
+        .form-actions
+          = f.submit "Créer mon compte", class: "btn btn-primary btn-block btn-lg"
+
+      .auth-footer
+        p
+          | Déjà un compte ?
+          =<> link_to "Se connecter", login_path

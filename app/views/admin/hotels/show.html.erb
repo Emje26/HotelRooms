@@ -1,0 +1,98 @@
+<%= render "admin/shared/header", title: @hotel.name %>
+
+<div class="admin-content">
+  <div class="detail-card">
+    <div class="detail-header">
+      <div class="detail-info">
+        <h2><%= @hotel.name %></h2>
+        <p class="text-muted"><%= @hotel.location %></p>
+      </div>
+      <div class="detail-actions">
+        <%= link_to edit_admin_hotel_path(@hotel), class: "btn btn-outline" do %>
+          <i class="fas fa-edit"></i> Modifier
+        <% end %>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">Étoiles</span>
+        <span class="detail-value">
+          <% @hotel.stars.times do %>
+            <i class="fas fa-star text-warning"></i>
+          <% end %>
+        </span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Statut</span>
+        <span class="detail-value">
+          <span class="badge badge-<%= @hotel.active? ? 'success' : 'secondary' %>">
+            <%= @hotel.active? ? 'Actif' : 'Inactif' %>
+          </span>
+        </span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Chambres</span>
+        <span class="detail-value"><%= @hotel.rooms.count %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Note moyenne</span>
+        <span class="detail-value"><%= @hotel.average_rating %>/5</span>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Description</h3>
+      <p><%= @hotel.description %></p>
+    </div>
+
+    <div class="detail-section">
+      <h3>Adresse</h3>
+      <p><%= @hotel.address %><br><%= @hotel.city %>, <%= @hotel.country %></p>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-header">
+      <h3>Chambres</h3>
+      <%= link_to new_admin_room_path(hotel_id: @hotel.id), class: "btn btn-sm btn-primary" do %>
+        <i class="fas fa-plus"></i> Ajouter une chambre
+      <% end %>
+    </div>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Type</th>
+          <th>Capacité</th>
+          <th>Prix/nuit</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @hotel.rooms.each do |room| %>
+          <tr>
+            <td><%= room.name %></td>
+            <td><%= t("room.type.#{room.room_type}") %></td>
+            <td><%= room.capacity %> personnes</td>
+            <td><%= number_to_currency(room.price_per_night, unit: "€", format: "%n %u") %></td>
+            <td>
+              <span class="badge badge-<%= room.active? ? 'success' : 'secondary' %>">
+                <%= room.active? ? 'Active' : 'Inactive' %>
+              </span>
+            </td>
+            <td>
+              <div class="table-actions">
+                <%= link_to edit_admin_room_path(room), class: "btn btn-sm btn-icon" do %>
+                  <i class="fas fa-edit"></i>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

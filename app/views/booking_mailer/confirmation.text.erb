@@ -1,0 +1,31 @@
+Confirmation de réservation - HotelRooms
+
+Bonjour <%= @booking.user.first_name %>,
+
+Nous avons bien reçu votre réservation. Voici les détails :
+
+N° de confirmation : <%= @booking.confirmation_number %>
+
+======================================
+DÉTAILS DE LA RÉSERVATION
+======================================
+
+Hôtel : <%= @booking.room.hotel.name %>
+Chambre : <%= @booking.room.name %>
+Arrivée : <%= @booking.check_in.strftime("%A %d %B %Y") %>
+Départ : <%= @booking.check_out.strftime("%A %d %B %Y") %>
+Nombre de nuits : <%= @booking.nights %>
+Voyageurs : <%= @booking.guests_count %>
+Montant total : <%= number_to_currency(@booking.total_price, unit: "€", format: "%n %u") %>
+
+======================================
+
+Voir ma réservation : <%= booking_url(@booking) %>
+
+Si vous avez des questions, n'hésitez pas à nous contacter.
+
+Merci d'avoir choisi HotelRooms !
+
+--
+HotelRooms - Votre partenaire pour des séjours inoubliables
+Cet email a été envoyé automatiquement, merci de ne pas y répondre.

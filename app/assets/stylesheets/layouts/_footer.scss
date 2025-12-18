@@ -1,0 +1,61 @@
+// Footer styles
+
+.footer {
+  background-color: $color-gray-900;
+  color: $color-gray-300;
+  padding: $spacing-16 0 $spacing-8;
+  margin-top: $spacing-16;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-8;
+  margin-bottom: $spacing-10;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-section {
+  h4 {
+    color: $color-white;
+    font-size: $font-size-base;
+    margin-bottom: $spacing-4;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+  }
+
+  ul li {
+    margin-bottom: $spacing-2;
+  }
+
+  a {
+    color: $color-gray-400;
+    font-size: $font-size-sm;
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+}
+
+.footer-bottom {
+  padding-top: $spacing-8;
+  border-top: 1px solid $color-gray-800;
+  text-align: center;
+
+  p {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+  }
+}

@@ -1,0 +1,54 @@
+<% content_for :title, "Inscription" %>
+
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <h1>Créer un compte</h1>
+
+      <%= render "shared/errors", object: @user %>
+
+      <%= form_with model: @user, url: registration_path, class: "auth-form" do |f| %>
+        <div class="form-row">
+          <div class="form-group">
+            <%= f.label :first_name, "Prénom" %>
+            <%= f.text_field :first_name, class: "form-control", required: true, autofocus: true %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :last_name, "Nom" %>
+            <%= f.text_field :last_name, class: "form-control", required: true %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :email, "Email" %>
+          <%= f.email_field :email, class: "form-control", required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :phone, "Téléphone (optionnel)" %>
+          <%= f.telephone_field :phone, class: "form-control", placeholder: "+33 6 00 00 00 00" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :password, "Mot de passe" %>
+          <%= f.password_field :password, class: "form-control", required: true, minlength: 6 %>
+          <small class="form-hint">Minimum 6 caractères</small>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :password_confirmation, "Confirmer le mot de passe" %>
+          <%= f.password_field :password_confirmation, class: "form-control", required: true %>
+        </div>
+
+        <div class="form-actions">
+          <%= f.submit "Créer mon compte", class: "btn btn-primary btn-block btn-lg" %>
+        </div>
+      <% end %>
+
+      <div class="auth-footer">
+        <p>Déjà un compte ? <%= link_to "Se connecter", login_path %></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | <%= page_title(yield(:title)) %></title>
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="admin-layout">
+    <div class="admin-container">
+      <aside class="admin-sidebar">
+        <div class="admin-logo">
+          <%= link_to "HotelRooms", admin_root_path, class: "logo" %>
+          <span class="badge">Admin</span>
+        </div>
+
+        <nav class="admin-nav">
+          <ul>
+            <li>
+              <%= link_to admin_root_path, class: active_link_class(admin_root_path) do %>
+                <span class="icon">📊</span> Dashboard
+              <% end %>
+            </li>
+            <li>
+              <%= link_to admin_hotels_path, class: active_link_class(admin_hotels_path) do %>
+                <span class="icon">🏨</span> Hôtels
+              <% end %>
+            </li>
+            <li>
+              <%= link_to admin_rooms_path, class: active_link_class(admin_rooms_path) do %>
+                <span class="icon">🛏️</span> Chambres
+              <% end %>
+            </li>
+            <li>
+              <%= link_to admin_bookings_path, class: active_link_class(admin_bookings_path) do %>
+                <span class="icon">📅</span> Réservations
+              <% end %>
+            </li>
+            <li>
+              <%= link_to admin_users_path, class: active_link_class(admin_users_path) do %>
+                <span class="icon">👥</span> Utilisateurs
+              <% end %>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <%= link_to root_path, class: "btn btn-outline" do %>
+            ← Retour au site
+          <% end %>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1><%= yield(:title) || "Administration" %></h1>
+          <div class="admin-user">
+            <span><%= current_user.full_name %></span>
+            <%= link_to "Déconnexion", logout_path, data: { turbo_method: :delete } %>
+          </div>
+        </header>
+
+        <%= render "layouts/flash" %>
+
+        <div class="admin-content">
+          <%= yield %>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

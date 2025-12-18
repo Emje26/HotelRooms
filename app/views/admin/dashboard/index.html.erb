@@ -1,0 +1,124 @@
+<%= render "admin/shared/header", title: "Tableau de bord" %>
+
+<div class="dashboard">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-hotel"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value"><%= @hotels_count %></span>
+        <span class="stat-label">Hôtels</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-door-open"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value"><%= @rooms_count %></span>
+        <span class="stat-label">Chambres</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value"><%= @bookings_count %></span>
+        <span class="stat-label">Réservations</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value"><%= @users_count %></span>
+        <span class="stat-label">Utilisateurs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-row">
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Réservations récentes</h3>
+        <%= link_to "Voir tout", admin_bookings_path, class: "btn btn-sm btn-outline" %>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Confirmation</th>
+            <th>Client</th>
+            <th>Hôtel</th>
+            <th>Dates</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_bookings.each do |booking| %>
+            <tr>
+              <td><%= link_to booking.confirmation_number, admin_booking_path(booking) %></td>
+              <td><%= booking.user.full_name %></td>
+              <td><%= booking.room.hotel.name %></td>
+              <td><%= booking.check_in.strftime("%d/%m") %> - <%= booking.check_out.strftime("%d/%m/%Y") %></td>
+              <td><span class="badge badge-<%= booking.status %>"><%= t("booking.status.#{booking.status}") %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Statistiques des réservations</h3>
+      </div>
+      <div class="stats-list">
+        <div class="stats-item">
+          <span class="stats-label">En attente</span>
+          <span class="stats-value badge badge-pending"><%= @pending_bookings_count %></span>
+        </div>
+        <div class="stats-item">
+          <span class="stats-label">Confirmées</span>
+          <span class="stats-value badge badge-confirmed"><%= @confirmed_bookings_count %></span>
+        </div>
+        <div class="stats-item">
+          <span class="stats-label">Annulées</span>
+          <span class="stats-value badge badge-cancelled"><%= @cancelled_bookings_count %></span>
+        </div>
+        <div class="stats-item">
+          <span class="stats-label">Terminées</span>
+          <span class="stats-value badge badge-completed"><%= @completed_bookings_count %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-row">
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Revenus du mois</h3>
+      </div>
+      <div class="revenue-display">
+        <span class="revenue-amount"><%= number_to_currency(@monthly_revenue, unit: "€", format: "%n %u") %></span>
+        <span class="revenue-period">Ce mois-ci</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Taux d'occupation</h3>
+      </div>
+      <div class="occupancy-display">
+        <div class="occupancy-circle">
+          <span class="occupancy-percent"><%= @occupancy_rate %>%</span>
+        </div>
+        <span class="occupancy-label">Chambres occupées</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<article class="booking-card">
+  <div class="booking-card-header">
+    <span class="booking-number">#<%= booking.confirmation_number %></span>
+    <%= booking_status_badge(booking.status) %>
+  </div>
+
+  <div class="booking-card-content">
+    <div class="booking-card-hotel">
+      <h3><%= booking.room.hotel.name %></h3>
+      <p><%= booking.room.name %></p>
+    </div>
+
+    <div class="booking-card-dates">
+      <span><%= booking_dates_display(booking) %></span>
+      <span class="nights"><%= booking_nights_text(booking) %></span>
+    </div>
+
+    <div class="booking-card-price">
+      <%= format_price(booking.total_price) %>
+    </div>
+  </div>
+
+  <div class="booking-card-actions">
+    <%= link_to "Voir détails", booking_path(booking), class: "btn btn-outline btn-sm" %>
+    <% if booking.can_cancel? %>
+      <%= button_to "Annuler", cancel_booking_path(booking),
+          method: :patch,
+          class: "btn btn-danger btn-sm",
+          data: { confirm: "Annuler cette réservation ?" } %>
+    <% end %>
+  </div>
+</article>

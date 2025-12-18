@@ -1,0 +1,79 @@
+<% content_for :title, "Nouvelle réservation" %>
+<section class="section">
+    <h1 style="color: white;">Réserver</h1>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="booking-new-layout">
+      <div class="booking-form-container">
+        <%= render "shared/errors", object: @booking %>
+
+        <%= form_with model: @booking, url: bookings_path, class: "booking-form" do |f| %>
+          <%= f.hidden_field :room_id, value: @room.id %>
+
+          <div class="form-section">
+            <h2>Dates du séjour</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <%= f.label :check_in, "Date d'arrivée" %>
+                <%= f.date_field :check_in, min: Date.current, class: "form-control", required: true %>
+              </div>
+              <div class="form-group">
+                <%= f.label :check_out, "Date de départ" %>
+                <%= f.date_field :check_out, min: Date.current + 1, class: "form-control", required: true %>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>Voyageurs</h2>
+            <div class="form-group">
+              <%= f.label :guests_count, "Nombre de voyageurs" %>
+              <%= f.number_field :guests_count, min: 1, max: @room.capacity, class: "form-control", required: true %>
+              <small class="form-hint">Maximum <%= @room.capacity %> personne<%= @room.capacity > 1 ? 's' : '' %></small>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>Demandes spéciales</h2>
+            <div class="form-group">
+              <%= f.label :special_requests, "Heure d'arrivée / Demande spéciale" %>
+              <%= f.text_area :special_requests, class: "form-control form-control-square", rows: 4,
+                  placeholder: "Arrivée tardive, lit bébé, étage élevé..." %>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>Contact</h2>
+            <div class="form-group">
+              <%= f.label :email, "Veuillez entrer votre e-mail" %>
+              <%= f.email_field :email, class: "form-control", required: true,
+                  placeholder: "votre@email.com", value: current_user&.email %>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <%= f.submit "Confirmer la réservation", class: "btn btn-primary btn-lg" %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Summary -->
+      <aside class="booking-summary-sidebar">
+        <div class="summary-card card">
+          <div class="summary-hotel">
+            <h3><%= @room.hotel.name %></h3>
+            <p><%= @room.name %></p>
+            <p class="text-muted"><%= I18n.t("enums.room.room_type.#{@room.room_type}") %></p>
+          </div>
+
+          <div class="summary-price">
+            <span><%= format_price(@room.price_per_night) %></span>
+            <span class="unit">/ nuit</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

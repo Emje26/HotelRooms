@@ -1,0 +1,91 @@
+<%= render "admin/shared/header", title: "Réservations" %>
+
+<div class="admin-content">
+  <div class="admin-filters">
+    <%= form_with url: admin_bookings_path, method: :get, class: "filter-form" do |f| %>
+      <div class="filter-group">
+        <%= f.text_field :search, placeholder: "N° confirmation, client...", value: params[:search], class: "form-control" %>
+      </div>
+      <div class="filter-group">
+        <%= f.select :status, options_for_select(Booking.statuses.keys.map { |s| [t("booking.status.#{s}"), s] }, params[:status]), { include_blank: "Tous les statuts" }, class: "form-control" %>
+      </div>
+      <div class="filter-group">
+        <%= f.date_field :from_date, value: params[:from_date], class: "form-control", placeholder: "Date début" %>
+      </div>
+      <div class="filter-group">
+        <%= f.date_field :to_date, value: params[:to_date], class: "form-control", placeholder: "Date fin" %>
+      </div>
+      <%= f.submit "Filtrer", class: "btn btn-outline" %>
+    <% end %>
+  </div>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Confirmation</th>
+        <th>Client</th>
+        <th>Hôtel / Chambre</th>
+        <th>Dates</th>
+        <th>Montant</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @bookings.each do |booking| %>
+        <tr>
+          <td>
+            <strong><%= link_to booking.confirmation_number, admin_booking_path(booking) %></strong>
+          </td>
+          <td>
+            <div class="user-info">
+              <span class="user-name"><%= booking.user.full_name %></span>
+              <span class="user-email text-muted"><%= booking.user.email %></span>
+            </div>
+          </td>
+          <td>
+            <div class="booking-room">
+              <span class="hotel-name"><%= booking.room.hotel.name %></span>
+              <span class="room-name text-muted"><%= booking.room.name %></span>
+            </div>
+          </td>
+          <td>
+            <div class="booking-dates">
+              <span><%= booking.check_in.strftime("%d/%m/%Y") %></span>
+              <span class="text-muted">→</span>
+              <span><%= booking.check_out.strftime("%d/%m/%Y") %></span>
+              <span class="nights-count">(<%= booking.nights %> nuits)</span>
+            </div>
+          </td>
+          <td><%= number_to_currency(booking.total_price, unit: "€", format: "%n %u") %></td>
+          <td>
+            <span class="badge badge-<%= booking.status %>">
+              <%= t("booking.status.#{booking.status}") %>
+            </span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <%= link_to admin_booking_path(booking), class: "btn btn-sm btn-icon" do %>
+                <i class="fas fa-eye"></i>
+              <% end %>
+              <% if booking.pending? %>
+                <%= link_to confirm_admin_booking_path(booking), method: :patch, class: "btn btn-sm btn-icon btn-success" do %>
+                  <i class="fas fa-check"></i>
+                <% end %>
+              <% end %>
+              <% if booking.can_cancel? %>
+                <%= link_to cancel_admin_booking_path(booking), method: :patch, data: { turbo_confirm: "Annuler cette réservation ?" }, class: "btn btn-sm btn-icon btn-danger" do %>
+                  <i class="fas fa-times"></i>
+                <% end %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="pagination-wrapper">
+    <%== pagy_bootstrap_nav(@pagy) if @pagy.pages > 1 %>
+  </div>
+</div>

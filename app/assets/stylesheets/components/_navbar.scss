@@ -1,0 +1,134 @@
+// Navbar styles
+
+.navbar {
+   background: linear-gradient(135deg, darken($color-primary, 10%) 0%, darken($color-primary-dark, 15%) 100%);
+  box-shadow: $shadow-sm;
+  padding: $spacing-3 0;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  .logo-text {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    transition: color $transition-slow;
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.navbar-menu {
+  @media (max-width: $breakpoint-md) {
+    display: none;
+  }
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: $spacing-6;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li a {
+    color: $color-gray-700;
+    text-decoration: none;
+    font-weight: $font-weight-medium;
+    transition: color $transition-fast;
+
+    &:hover,
+    &.active {
+      color: white;
+    }
+  }
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+// Dropdown
+.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: $spacing-2;
+  min-width: 200px;
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  padding: $spacing-2 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all $transition-fast;
+  z-index: $z-dropdown;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-header {
+  padding: $spacing-3 $spacing-4;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+  }
+
+  small {
+    color: $color-gray-500;
+    font-size: $font-size-xs;
+  }
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: $color-gray-200;
+  margin: $spacing-2 0;
+}
+
+.dropdown-item {
+  display: block;
+  padding: $spacing-2 $spacing-4;
+  color: $color-gray-700;
+  text-decoration: none;
+  font-size: $font-size-sm;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-gray-50;
+    color: $color-primary;
+  }
+}

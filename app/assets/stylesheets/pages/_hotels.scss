@@ -1,0 +1,342 @@
+// Hotels page styles
+
+.hotels-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: $spacing-8;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filters-sidebar {
+  @media (max-width: $breakpoint-lg) {
+    display: none; // TODO: make collapsible on mobile
+  }
+}
+
+.filters-form {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  padding: $spacing-5;
+  box-shadow: $shadow-sm;
+  position: sticky;
+  top: 100px;
+}
+
+.filter-group {
+  margin-bottom: $spacing-5;
+
+  h4 {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-3;
+    color: $color-gray-700;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.hotels-content {
+  min-height: 400px;
+}
+
+// Hotel detail page
+.hotel-hero {
+  background-color: $color-gray-500;
+  padding: $spacing-10 0;
+}
+
+.hotel-hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+    gap: $spacing-4;
+  }
+}
+
+.hotel-hero-info {
+  .hotel-stars {
+    color: gold;
+    margin-bottom: $spacing-2;
+    display: block;
+  }
+
+  h1 {
+    margin-bottom: $spacing-2;
+  }
+
+  .hotel-location {
+    color: $color-gray-600;
+    margin-bottom: $spacing-3;
+  }
+}
+
+.hotel-rating {
+  .rating-score {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-warning;
+  }
+
+  .rating-count {
+    color: $color-gray-500;
+  }
+}
+
+.hotel-hero-price {
+  text-align: right;
+
+  .price-label {
+    display: block;
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+  }
+
+  .price-value {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  .price-unit {
+    color: $color-gray-500;
+  }
+}
+
+.hotel-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: $spacing-8;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hotel-main > div {
+  margin-bottom: $spacing-10;
+
+  h2 {
+    margin-bottom: $spacing-4;
+    padding-bottom: $spacing-3;
+    border-bottom: 1px solid $color-gray-200;
+  }
+}
+
+.hotel-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-4;
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-item {
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+    margin-bottom: $spacing-1;
+  }
+}
+
+.hotel-sidebar {
+  @media (max-width: $breakpoint-lg) {
+    order: -1;
+  }
+}
+
+.booking-widget {
+  background-color: $color-white;
+  border-radius: $radius-xl;
+  padding: $spacing-6;
+  box-shadow: $shadow-lg;
+  position: sticky;
+  top: 100px;
+
+  h3 {
+    margin-bottom: $spacing-4;
+  }
+}
+
+// Rooms list
+.rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+// Reviews
+.review-form-container {
+  margin-bottom: $spacing-6;
+  padding: $spacing-5;
+  background-color: $color-gray-700;
+  border-radius: $radius-lg;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.review-item {
+  padding: $spacing-4;
+  background-color: $color-gray-700;
+  border-radius: $radius-lg;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-3;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-primary;
+  color: $color-white;
+  border-radius: $radius-full;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+}
+
+.author-info {
+  .author-name {
+    display: block;
+    font-weight: $font-weight-semibold;
+  }
+
+  .review-date {
+    font-size: $font-size-xs;
+    color: $color-gray-500;
+  }
+}
+
+.review-rating {
+  color: gold;
+}
+
+.review-title {
+  font-size: $font-size-base;
+  margin-bottom: $spacing-2;
+}
+
+.review-content {
+  font-size: $font-size-sm;
+  color: $color-gray-700;
+  line-height: $line-height-relaxed;
+}
+
+// Hotel header simple
+.hotel-header {
+  text-align: center;
+
+  h1 {
+    color: $color-white;
+    margin-bottom: $spacing-2;
+  }
+
+  .hotel-location {
+    color: $color-white;
+    opacity: 0.9;
+  }
+}
+
+// Hotel content
+.hotel-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hotel-description {
+  background-color: rgba($color-white, 0.1);
+  border-radius: $radius-lg;
+  padding: $spacing-6;
+  margin-bottom: $spacing-8;
+
+  h2 {
+    color: $color-white;
+    margin-bottom: $spacing-4;
+  }
+
+  p {
+    color: $color-white;
+    opacity: 0.9;
+  }
+}
+
+.hotel-rooms h2 {
+  color: $color-white;
+  margin-bottom: $spacing-6;
+}
+
+// Rooms grid
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $spacing-6;
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Room card simple
+.room-card-simple {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  padding: $spacing-5;
+  box-shadow: $shadow-md;
+
+  h3 {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-3;
+    color: $color-gray-900;
+  }
+
+  .room-info {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2;
+    margin-bottom: $spacing-4;
+
+    span {
+      font-size: $font-size-sm;
+      color: $color-gray-600;
+    }
+  }
+
+  .room-price {
+    margin-bottom: $spacing-4;
+    font-size: $font-size-lg;
+
+    strong {
+      color: $color-primary-dark;
+    }
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

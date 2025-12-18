@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 2px solid #1a73e8;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1a73e8;
+    }
+    .content {
+      padding: 30px 0;
+    }
+    .alert-box {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .alert-box h3 {
+      margin: 0;
+      color: #856404;
+    }
+    .booking-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .booking-detail {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+    .booking-detail:last-child {
+      border-bottom: none;
+    }
+    .label {
+      color: #6c757d;
+    }
+    .value {
+      font-weight: 600;
+    }
+    .cta-button {
+      display: inline-block;
+      background: #1a73e8;
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px 0;
+      color: #6c757d;
+      font-size: 14px;
+      border-top: 1px solid #e9ecef;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">HotelRooms</div>
+  </div>
+
+  <div class="content">
+    <h2>Rappel : Votre séjour approche !</h2>
+
+    <p>Bonjour <%= @booking.user.first_name %>,</p>
+
+    <div class="alert-box">
+      <h3>Votre arrivée est prévue demain !</h3>
+    </div>
+
+    <p>Nous avons hâte de vous accueillir. Voici un rappel de votre réservation :</p>
+
+    <div class="booking-card">
+      <div class="booking-detail">
+        <span class="label">N° de confirmation</span>
+        <span class="value"><%= @booking.confirmation_number %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Hôtel</span>
+        <span class="value"><%= @booking.room.hotel.name %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Adresse</span>
+        <span class="value"><%= @booking.room.hotel.address %>, <%= @booking.room.hotel.city %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Chambre</span>
+        <span class="value"><%= @booking.room.name %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Arrivée</span>
+        <span class="value"><%= @booking.check_in.strftime("%A %d %B %Y") %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Départ</span>
+        <span class="value"><%= @booking.check_out.strftime("%A %d %B %Y") %></span>
+      </div>
+    </div>
+
+    <h3>Informations pratiques</h3>
+    <ul>
+      <li>Heure d'arrivée : à partir de 14h00</li>
+      <li>Heure de départ : avant 11h00</li>
+      <li>N'oubliez pas votre pièce d'identité</li>
+    </ul>
+
+    <p>
+      <%= link_to "Voir ma réservation", booking_url(@booking), class: "cta-button" %>
+    </p>
+
+    <p>À très bientôt !</p>
+  </div>
+
+  <div class="footer">
+    <p>HotelRooms - Votre partenaire pour des séjours inoubliables</p>
+    <p>Cet email a été envoyé automatiquement, merci de ne pas y répondre.</p>
+  </div>
+</body>
+</html>

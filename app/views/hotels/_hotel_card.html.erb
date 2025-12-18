@@ -1,0 +1,35 @@
+<article class="hotel-card">
+  <%= link_to hotel_path(hotel) do %>
+    <div class="hotel-card-image">
+      <% if hotel.cover_image.attached? %>
+        <%= image_tag hotel.cover_image.variant(resize_to_fill: [400, 250]), alt: hotel.name %>
+      <% else %>
+        <div class="hotel-card-placeholder">🏨</div>
+      <% end %>
+      <span class="hotel-card-stars"><%= stars_display(hotel.stars) %></span>
+    </div>
+
+    <div class="hotel-card-content">
+      <h3 class="hotel-card-title"><%= hotel.name %></h3>
+      <p class="hotel-card-location">📍 <%= hotel.location %></p>
+
+      <div class="hotel-card-footer">
+        <div class="hotel-card-rating">
+          <% if hotel.reviews_count > 0 %>
+            <span class="rating"><%= hotel.average_rating %>/5</span>
+            <span class="count">(<%= hotel.reviews_count %>)</span>
+          <% else %>
+            <span class="no-rating">Nouveau</span>
+          <% end %>
+        </div>
+
+        <div class="hotel-card-price">
+          <% if hotel.cheapest_room_price %>
+            <span class="price-from">dès</span>
+            <span class="price"><%= format_price(hotel.cheapest_room_price) %></span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</article>

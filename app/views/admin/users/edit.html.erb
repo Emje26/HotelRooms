@@ -1,0 +1,76 @@
+<%= render "admin/shared/header", title: "Modifier #{@user.full_name}" %>
+
+<div class="admin-content">
+  <div class="form-card">
+    <%= form_with model: [:admin, @user], class: "admin-form" do |f| %>
+      <% if @user.errors.any? %>
+        <div class="alert alert-danger">
+          <ul>
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-section">
+        <h3>Informations personnelles</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= f.label :first_name, "Prénom" %>
+            <%= f.text_field :first_name, class: "form-control", required: true %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :last_name, "Nom" %>
+            <%= f.text_field :last_name, class: "form-control", required: true %>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= f.label :email, "Email" %>
+            <%= f.email_field :email, class: "form-control", required: true %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :phone, "Téléphone" %>
+            <%= f.telephone_field :phone, class: "form-control" %>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Rôle et permissions</h3>
+
+        <div class="form-group">
+          <%= f.label :role, "Rôle" %>
+          <%= f.select :role, User.roles.keys.map { |r| [r.capitalize, r] }, {}, class: "form-control" %>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Mot de passe</h3>
+        <p class="text-muted">Laisser vide pour conserver le mot de passe actuel</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= f.label :password, "Nouveau mot de passe" %>
+            <%= f.password_field :password, class: "form-control", autocomplete: "new-password" %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :password_confirmation, "Confirmation" %>
+            <%= f.password_field :password_confirmation, class: "form-control" %>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <%= link_to "Annuler", admin_user_path(@user), class: "btn btn-outline" %>
+        <%= f.submit "Mettre à jour", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

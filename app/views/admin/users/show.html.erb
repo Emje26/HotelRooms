@@ -1,0 +1,107 @@
+<%= render "admin/shared/header", title: @user.full_name %>
+
+<div class="admin-content">
+  <div class="detail-card">
+    <div class="detail-header">
+      <div class="user-profile">
+        <div class="user-avatar-lg"><%= @user.initials %></div>
+        <div class="user-info">
+          <h2><%= @user.full_name %></h2>
+          <p class="text-muted"><%= @user.email %></p>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <%= link_to edit_admin_user_path(@user), class: "btn btn-outline" do %>
+          <i class="fas fa-edit"></i> Modifier
+        <% end %>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">Rôle</span>
+        <span class="detail-value">
+          <span class="badge badge-<%= @user.admin? ? 'primary' : 'secondary' %>">
+            <%= @user.role.capitalize %>
+          </span>
+        </span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Téléphone</span>
+        <span class="detail-value"><%= @user.phone || "-" %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Inscrit le</span>
+        <span class="detail-value"><%= @user.created_at.strftime("%d/%m/%Y à %H:%M") %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Dernière connexion</span>
+        <span class="detail-value"><%= @user.last_sign_in_at&.strftime("%d/%m/%Y à %H:%M") || "Jamais" %></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-header">
+      <h3>Réservations (<%= @user.bookings.count %>)</h3>
+    </div>
+
+    <% if @user.bookings.any? %>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Confirmation</th>
+            <th>Hôtel</th>
+            <th>Dates</th>
+            <th>Montant</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @user.bookings.includes(room: :hotel).order(created_at: :desc).limit(10).each do |booking| %>
+            <tr>
+              <td><%= link_to booking.confirmation_number, admin_booking_path(booking) %></td>
+              <td><%= booking.room.hotel.name %></td>
+              <td><%= booking.check_in.strftime("%d/%m") %> - <%= booking.check_out.strftime("%d/%m/%Y") %></td>
+              <td><%= number_to_currency(booking.total_price, unit: "€", format: "%n %u") %></td>
+              <td>
+                <span class="badge badge-<%= booking.status %>">
+                  <%= t("booking.status.#{booking.status}") %>
+                </span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="text-muted">Aucune réservation</p>
+    <% end %>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-header">
+      <h3>Avis (<%= @user.reviews.count %>)</h3>
+    </div>
+
+    <% if @user.reviews.any? %>
+      <div class="reviews-list">
+        <% @user.reviews.includes(:hotel).order(created_at: :desc).limit(5).each do |review| %>
+          <div class="review-item">
+            <div class="review-header">
+              <strong><%= review.hotel.name %></strong>
+              <span class="review-rating">
+                <% review.rating.times do %>
+                  <i class="fas fa-star text-warning"></i>
+                <% end %>
+              </span>
+              <span class="review-date text-muted"><%= review.created_at.strftime("%d/%m/%Y") %></span>
+            </div>
+            <p class="review-content"><%= truncate(review.content, length: 150) %></p>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-muted">Aucun avis</p>
+    <% end %>
+  </div>
+</div>

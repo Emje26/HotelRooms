@@ -1,0 +1,44 @@
+<% content_for :title, "Résultats de recherche" %>
+
+<section class="search-results-page">
+  <div class="container">
+    <!-- Header avec résumé de recherche -->
+    <div class="search-results-header">
+      <h1>Résultats de recherche</h1>
+      <p class="results-count">
+        <%= @rooms.count %> hébergement<%= @rooms.count > 1 ? 's' : '' %> trouvé<%= @rooms.count > 1 ? 's' : '' %>
+        <% if params[:city].present? %>
+          à <strong><%= params[:city] %></strong>
+        <% end %>
+        <% if params[:check_in].present? && params[:check_out].present? %>
+          du <strong><%= params[:check_in] %></strong> au <strong><%= params[:check_out] %></strong>
+        <% end %>
+      </p>
+    </div>
+
+    <div class="search-results-layout">
+      <!-- Filtres latéraux -->
+      <aside class="search-filters">
+        <%= render "shared/search_filters" %>
+      </aside>
+
+      <!-- Liste des résultats -->
+      <div class="search-results-list">
+        <% if @rooms.any? %>
+          <% @rooms.each do |room| %>
+            <%= render "rooms/search_result_card", room: room %>
+          <% end %>
+
+          <%= render "shared/pagination" %>
+        <% else %>
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <h3>Aucun hébergement trouvé</h3>
+            <p>Essayez de modifier vos critères de recherche.</p>
+            <%= link_to "Réinitialiser les filtres", search_path, class: "btn btn-outline" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

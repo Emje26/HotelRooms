@@ -1,0 +1,73 @@
+// Destinations Grid
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: $spacing-6;
+  margin-top: $spacing-8;
+}
+
+.destination-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  aspect-ratio: 1;
+  box-shadow: $shadow-md;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-lg;
+  }
+
+  .destination-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .destination-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    padding: $spacing-4;
+    color: $color-white;
+    transform: translateY(20px);
+    transition: transform $transition-fast;
+
+    h3 {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      margin: 0 0 $spacing-1 0;
+    }
+
+    p {
+      font-size: $font-size-sm;
+      margin: 0;
+      opacity: 0.9;
+    }
+  }
+
+  &:hover .destination-info {
+    transform: translateY(0);
+  }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: $spacing-8;
+
+  h2 {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-2;
+  }
+
+  p {
+    color: $color-gray-600;
+    font-size: $font-size-base;
+  }
+}

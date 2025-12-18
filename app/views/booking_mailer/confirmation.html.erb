@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 2px solid #1a73e8;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1a73e8;
+    }
+    .content {
+      padding: 30px 0;
+    }
+    .booking-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .booking-detail {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+    .booking-detail:last-child {
+      border-bottom: none;
+    }
+    .label {
+      color: #6c757d;
+    }
+    .value {
+      font-weight: 600;
+    }
+    .confirmation-number {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1a73e8;
+      text-align: center;
+      padding: 15px;
+      background: #e3f2fd;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .cta-button {
+      display: inline-block;
+      background: #1a73e8;
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px 0;
+      color: #6c757d;
+      font-size: 14px;
+      border-top: 1px solid #e9ecef;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">HotelRooms</div>
+  </div>
+
+  <div class="content">
+    <h2>Confirmation de réservation</h2>
+
+    <p>Bonjour <%= @booking.user.first_name %>,</p>
+
+    <p>Nous avons bien reçu votre réservation. Voici les détails :</p>
+
+    <div class="confirmation-number">
+      N° de confirmation : <%= @booking.confirmation_number %>
+    </div>
+
+    <div class="booking-card">
+      <div class="booking-detail">
+        <span class="label">Hôtel</span>
+        <span class="value"><%= @booking.room.hotel.name %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Chambre</span>
+        <span class="value"><%= @booking.room.name %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Arrivée</span>
+        <span class="value"><%= @booking.check_in.strftime("%A %d %B %Y") %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Départ</span>
+        <span class="value"><%= @booking.check_out.strftime("%A %d %B %Y") %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Nombre de nuits</span>
+        <span class="value"><%= @booking.nights %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Voyageurs</span>
+        <span class="value"><%= @booking.guests_count %></span>
+      </div>
+      <div class="booking-detail">
+        <span class="label">Montant total</span>
+        <span class="value"><%= number_to_currency(@booking.total_price, unit: "€", format: "%n %u") %></span>
+      </div>
+    </div>
+
+    <p>
+      <%= link_to "Voir ma réservation", booking_url(@booking), class: "cta-button" %>
+    </p>
+
+    <p>Si vous avez des questions, n'hésitez pas à nous contacter.</p>
+
+    <p>Merci d'avoir choisi HotelRooms !</p>
+  </div>
+
+  <div class="footer">
+    <p>HotelRooms - Votre partenaire pour des séjours inoubliables</p>
+    <p>Cet email a été envoyé automatiquement, merci de ne pas y répondre.</p>
+  </div>
+</body>
+</html>

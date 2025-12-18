@@ -1,0 +1,67 @@
+<%= form_with model: [:admin, hotel], class: "admin-form" do |f| %>
+  <% if hotel.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% hotel.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-section">
+    <h3>Informations générales</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :name, "Nom" %>
+        <%= f.text_field :name, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :stars, "Étoiles" %>
+        <%= f.select :stars, (1..5).to_a, {}, class: "form-control" %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description, "Description" %>
+      <%= f.text_area :description, class: "form-control", rows: 4 %>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Adresse</h3>
+
+    <div class="form-group">
+      <%= f.label :address, "Adresse" %>
+      <%= f.text_field :address, class: "form-control", required: true %>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :city, "Ville" %>
+        <%= f.text_field :city, class: "form-control", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :country, "Pays" %>
+        <%= f.text_field :country, class: "form-control", required: true %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Paramètres</h3>
+
+    <div class="form-check">
+      <%= f.check_box :active, class: "form-check-input" %>
+      <%= f.label :active, "Actif", class: "form-check-label" %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= link_to "Annuler", admin_hotels_path, class: "btn btn-outline" %>
+    <%= f.submit hotel.persisted? ? "Mettre à jour" : "Créer", class: "btn btn-primary" %>
+  </div>
+<% end %>

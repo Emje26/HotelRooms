@@ -1,0 +1,26 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to production
+        run: |
+          echo "Add your deployment script here"
+          # Example for Heroku:
+          # heroku container:login
+          # heroku container:push web -a hotel-rooms-prod
+          # heroku container:release web -a hotel-rooms-prod
+
+          # Example for Render:
+          # curl -X POST $RENDER_DEPLOY_HOOK
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}

@@ -1,0 +1,28 @@
+<%= form_with model: Review.new, url: hotel_reviews_path(hotel), class: "review-form" do |f| %>
+  <h3>Laisser un avis</h3>
+
+  <div class="form-group">
+    <%= f.label :rating, "Note" %>
+    <div class="rating-input" data-controller="rating">
+      <% (1..5).each do |star| %>
+        <%= f.radio_button :rating, star, data: { rating_target: "input", action: "change->rating#update" } %>
+        <label for="review_rating_<%= star %>" class="rating-star" data-rating-target="star">★</label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :title, "Titre (optionnel)" %>
+    <%= f.text_field :title, class: "form-control", placeholder: "Résumez votre expérience" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :content, "Votre avis" %>
+    <%= f.text_area :content, class: "form-control", rows: 4,
+        placeholder: "Partagez votre expérience avec les autres voyageurs..." %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Publier l'avis", class: "btn btn-primary" %>
+  </div>
+<% end %>

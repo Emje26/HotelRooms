@@ -1,0 +1,36 @@
+Rappel : Votre séjour approche ! - HotelRooms
+
+Bonjour <%= @booking.user.first_name %>,
+
+VOTRE ARRIVÉE EST PRÉVUE DEMAIN !
+
+Nous avons hâte de vous accueillir. Voici un rappel de votre réservation :
+
+======================================
+DÉTAILS DE LA RÉSERVATION
+======================================
+
+N° de confirmation : <%= @booking.confirmation_number %>
+Hôtel : <%= @booking.room.hotel.name %>
+Adresse : <%= @booking.room.hotel.address %>, <%= @booking.room.hotel.city %>
+Chambre : <%= @booking.room.name %>
+Arrivée : <%= @booking.check_in.strftime("%A %d %B %Y") %>
+Départ : <%= @booking.check_out.strftime("%A %d %B %Y") %>
+
+======================================
+INFORMATIONS PRATIQUES
+======================================
+
+- Heure d'arrivée : à partir de 14h00
+- Heure de départ : avant 11h00
+- N'oubliez pas votre pièce d'identité
+
+======================================
+
+Voir ma réservation : <%= booking_url(@booking) %>
+
+À très bientôt !
+
+--
+HotelRooms - Votre partenaire pour des séjours inoubliables
+Cet email a été envoyé automatiquement, merci de ne pas y répondre.

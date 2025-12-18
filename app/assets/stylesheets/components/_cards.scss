@@ -1,0 +1,405 @@
+// Card styles
+
+.card {
+  background-color: $color-white;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
+  padding: $spacing-6;
+}
+
+// Hotel card
+.hotel-card {
+  background-color: $color-white;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-xl;
+  }
+
+  a {
+    display: block;
+    color: inherit;
+  }
+}
+
+.hotel-card-image {
+  position: relative;
+  height: 200px;
+  background-color: $color-gray-100;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.hotel-card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 3rem;
+  color: $color-gray-300;
+}
+
+.hotel-card-stars {
+  position: absolute;
+  top: $spacing-3;
+  left: $spacing-3;
+  background-color: rgba($color-black, 0.7);
+  color: gold;
+  padding: $spacing-1 $spacing-2;
+  border-radius: $radius-md;
+  font-size: $font-size-xs;
+}
+
+.hotel-card-content {
+  padding: $spacing-4;
+}
+
+.hotel-card-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-1;
+}
+
+.hotel-card-location {
+  font-size: $font-size-sm;
+  color: $color-gray-500;
+  margin-bottom: $spacing-3;
+}
+
+.hotel-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hotel-card-rating {
+  font-size: $font-size-sm;
+
+  .rating {
+    font-weight: $font-weight-semibold;
+    color: $color-warning;
+  }
+
+  .count {
+    color: $color-gray-500;
+  }
+
+  .no-rating {
+    color: $color-gray-400;
+  }
+}
+
+.hotel-card-price {
+  text-align: right;
+
+  .price-from {
+    font-size: $font-size-xs;
+    color: $color-gray-500;
+  }
+
+  .price {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+}
+
+// Room card
+.room-card {
+  display: flex;
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  border: 1px solid $color-gray-200;
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+  }
+}
+
+.room-card-image {
+  position: relative;
+  width: 200px;
+  min-height: 150px;
+  background-color: $color-gray-100;
+  flex-shrink: 0;
+
+  @media (max-width: $breakpoint-md) {
+    width: 100%;
+    height: 150px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.room-card-type {
+  position: absolute;
+  top: $spacing-2;
+  left: $spacing-2;
+  background-color: $color-primary;
+  color: $color-white;
+  padding: $spacing-1 $spacing-2;
+  border-radius: $radius-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.room-card-content {
+  flex: 1;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-2;
+}
+
+.room-card-details {
+  display: flex;
+  gap: $spacing-3;
+  margin-bottom: $spacing-3;
+  font-size: $font-size-sm;
+  color: $color-gray-600;
+}
+
+.room-card-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-1;
+  margin-bottom: $spacing-3;
+}
+
+.amenity-tag {
+  background-color: $color-gray-100;
+  color: $color-gray-700;
+  padding: $spacing-1 $spacing-2;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+}
+
+.amenity-more {
+  @extend .amenity-tag;
+  background-color: $color-primary;
+  color: $color-white;
+}
+
+.room-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.room-card-price {
+  .price {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  .unit {
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+  }
+}
+
+// Booking card
+.booking-card {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  border: 1px solid $color-gray-200;
+  padding: $spacing-4;
+  margin-bottom: $spacing-4;
+}
+
+.booking-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-3;
+}
+
+.booking-number {
+  font-family: monospace;
+  font-size: $font-size-sm;
+  color: $color-gray-500;
+}
+
+.booking-card-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: $spacing-4;
+  align-items: center;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: $spacing-2;
+  }
+}
+
+.booking-card-hotel {
+  h3 {
+    font-size: $font-size-base;
+    margin-bottom: $spacing-1;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+    margin: 0;
+  }
+}
+
+.booking-card-dates {
+  font-size: $font-size-sm;
+
+  .nights {
+    display: block;
+    color: $color-gray-500;
+  }
+}
+
+.booking-card-price {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.booking-card-actions {
+  display: flex;
+  gap: $spacing-2;
+  margin-top: $spacing-4;
+  padding-top: $spacing-3;
+  border-top: 1px solid $color-gray-100;
+}
+
+// Destinations cards grid
+.destinations-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-6;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Destination card large
+.destination-card-large {
+  position: relative;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  height: 350px;
+  box-shadow: $shadow-lg;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-xl;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    height: 280px;
+  }
+}
+
+.destination-card-image {
+  position: relative;
+  height: 100%;
+
+  .destination-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.destination-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.destination-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-6;
+  color: $color-white;
+
+  h2 {
+    font-size: $font-size-2xl;
+    margin-bottom: $spacing-2;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  p {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+    margin-bottom: $spacing-4;
+  }
+}
+
+// Destinations button section (home page)
+.destinations-button-section {
+  text-align: center;
+  padding: $spacing-8 0;
+}
+
+.destinations-button-content {
+  max-width: 600px;
+  margin: 0 auto;
+
+  h2 {
+    color: $color-white;
+    margin-bottom: $spacing-4;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  p {
+    color: $color-white;
+    opacity: 0.9;
+    margin-bottom: $spacing-6;
+  }
+}
+
+// Room book button dans les cartes
+.room-book-btn {
+  padding: 0 $spacing-4 $spacing-4;
+
+  .btn-block {
+    width: 100%;
+    text-align: center;
+  }
+}

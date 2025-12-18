@@ -1,0 +1,51 @@
+<article class="search-result-card">
+  <div class="search-result-content">
+    <!-- Nom de l'hébergement -->
+    <h3 class="search-result-name"><%= room.name %></h3>
+
+    <!-- Prix -->
+    <div class="search-result-price">
+      <span class="price-value"><%= format_price(room.price_per_night) %></span>
+      <span class="price-unit">/ nuit</span>
+    </div>
+
+    <!-- Localisation -->
+    <div class="search-result-location">
+      <span class="location-icon">📍</span>
+      <span><%= room.hotel.city %>, <%= room.hotel.country %></span>
+    </div>
+
+    <!-- Date de disponibilité -->
+    <div class="search-result-availability">
+      <span class="availability-icon">📅</span>
+      <% if params[:check_in].present? && params[:check_out].present? %>
+        <span>Disponible du <%= params[:check_in] %> au <%= params[:check_out] %></span>
+      <% else %>
+        <span>Disponible immédiatement</span>
+      <% end %>
+    </div>
+
+    <!-- Critères respectés (amenities) -->
+    <div class="search-result-criteria">
+      <span class="criteria-icon">✓</span>
+      <span class="criteria-label">Critères respectés</span>
+      <% if room.amenities.any? %>
+        <div class="criteria-tags">
+          <% room.amenities.limit(5).each do |amenity| %>
+            <span class="criteria-tag"><%= amenity.name %></span>
+          <% end %>
+          <% if room.amenities.count > 5 %>
+            <span class="criteria-more">+<%= room.amenities.count - 5 %> autres</span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Bouton Voir les détails -->
+    <div class="search-result-action">
+      <%= link_to room_path(room), class: "btn btn-primary btn-block" do %>
+        Voir les détails
+      <% end %>
+    </div>
+  </div>
+</article>

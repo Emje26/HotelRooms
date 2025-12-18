@@ -1,0 +1,28 @@
+Réservation annulée - HotelRooms
+
+Bonjour <%= @booking.user.first_name %>,
+
+VOTRE RÉSERVATION A ÉTÉ ANNULÉE
+
+Nous vous confirmons l'annulation de votre réservation. Voici les détails :
+
+======================================
+DÉTAILS DE LA RÉSERVATION ANNULÉE
+======================================
+
+N° de confirmation : <%= @booking.confirmation_number %>
+Hôtel : <%= @booking.room.hotel.name %>
+Chambre : <%= @booking.room.name %>
+Dates prévues : <%= @booking.check_in.strftime("%d/%m/%Y") %> - <%= @booking.check_out.strftime("%d/%m/%Y") %>
+
+======================================
+
+Si vous souhaitez effectuer une nouvelle réservation, nous serions ravis de vous accueillir.
+
+Rechercher un hôtel : <%= hotels_url %>
+
+Si vous avez des questions concernant cette annulation, n'hésitez pas à nous contacter.
+
+--
+HotelRooms - Votre partenaire pour des séjours inoubliables
+Cet email a été envoyé automatiquement, merci de ne pas y répondre.

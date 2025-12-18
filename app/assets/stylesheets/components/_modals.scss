@@ -1,0 +1,82 @@
+// Modal styles
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal-backdrop;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-4;
+  background-color: rgba($color-black, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all $transition-base;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: $color-white;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-xl;
+  transform: scale(0.95);
+  transition: transform $transition-base;
+
+  .show & {
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-4 $spacing-6;
+  border-bottom: 1px solid $color-gray-200;
+
+  h3 {
+    font-size: $font-size-xl;
+    margin: 0;
+  }
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xl;
+  color: $color-gray-500;
+  border-radius: $radius-md;
+
+  &:hover {
+    background-color: $color-gray-100;
+    color: $color-gray-700;
+  }
+}
+
+.modal-body {
+  padding: $spacing-6;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-3;
+  padding: $spacing-4 $spacing-6;
+  border-top: 1px solid $color-gray-200;
+}
+
+// Prevent body scroll when modal is open
+body.modal-open {
+  overflow: hidden;
+}

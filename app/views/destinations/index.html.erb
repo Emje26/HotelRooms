@@ -1,0 +1,24 @@
+<section class="hero">
+  <div class="container">
+    <div class="section-header">
+      <h1>Destinations Populaires</h1>
+      <p>Découvrez nos destinations de voyage préférées</p>
+    </div>
+
+    <div class="destinations-cards-grid">
+      <% @city_destinations.each do |destination| %>
+        <div class="destination-card-large">
+          <div class="destination-card-image">
+            <%= image_tag destination[:image], alt: destination[:name], class: "destination-image" %>
+            <div class="destination-card-overlay"></div>
+          </div>
+          <div class="destination-card-content">
+            <h2><%= destination[:name] %></h2>
+            <p><%= destination[:count] %> hôtel<%= destination[:count] > 1 ? 's' : '' %> disponible<%= destination[:count] > 1 ? 's' : '' %></p>
+            <%= link_to "Voir les hôtels →", hotels_path(city: destination[:name]), class: "btn btn-primary" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

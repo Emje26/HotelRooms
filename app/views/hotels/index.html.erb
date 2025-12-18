@@ -1,0 +1,29 @@
+<% content_for :title, "Hôtels" %>
+
+<section class="hero">
+  <div class="container">
+    <div class="section-header">
+      <h1><%= params[:city].present? ? "Hôtels à #{params[:city]}" : "Nos hôtels" %></h1>
+      <p><%= @hotels.count %> hôtel<%= @hotels.count > 1 ? 's' : '' %> disponible<%= @hotels.count > 1 ? 's' : '' %></p>
+    </div>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="container">
+    <% if @hotels.any? %>
+      <div class="hotels-grid">
+        <% @hotels.each do |hotel| %>
+          <%= render "hotels/hotel_card", hotel: hotel %>
+        <% end %>
+      </div>
+
+      <%= render "shared/pagination" %>
+    <% else %>
+      <div class="empty-state">
+        <p>Aucun hôtel trouvé pour votre recherche.</p>
+        <%= link_to "Voir tous les hôtels", hotels_path, class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

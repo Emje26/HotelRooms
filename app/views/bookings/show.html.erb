@@ -1,0 +1,19 @@
+<% content_for :title, "Réservation confirmée" %>
+
+<section class="section">
+  <div class="container">
+    <h1 style="color: white; text-align: center; margin-bottom: 2rem;">✓ Réservation confirmée</h1>
+
+    <p style="color: white; text-align: center; font-size: 1.2rem; margin-bottom: 1rem;">
+      Vous allez recevoir un e-mail de confirmation à <strong><%= @booking.email || current_user&.email %></strong>
+    </p>
+
+    <p style="color: white; text-align: center; font-size: 1rem; margin-bottom: 2rem;">
+      Un lien de paiement vous sera envoyé. Une fois le paiement effectué, nous vous enverrons le QR code que vous devrez présenter à l'hôtel.
+    </p>
+
+    <div style="text-align: center;">
+      <%= link_to "Retour à l'accueil", root_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+</section>

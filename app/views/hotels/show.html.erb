@@ -1,0 +1,70 @@
+<% content_for :title, @hotel.name %>
+
+<section class="hero">
+  <div class="container">
+    <div class="hotel-header">
+      <h1><%= @hotel.name %></h1>
+      <p class="hotel-location">📍 <%= @hotel.city %>, <%= @hotel.country %></p>
+    </div>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="container">
+    <div class="hotel-content">
+      <!-- Description -->
+      <div class="hotel-description">
+        <h2>À propos</h2>
+        <p><%= @hotel.description %></p>
+      </div>
+
+      <!-- Chambres disponibles -->
+      <div class="hotel-rooms">
+        <h2>Chambres disponibles</h2>
+
+        <% if @rooms.any? %>
+          <div class="hotels-grid">
+            <% @rooms.each do |room| %>
+              <article class="hotel-card">
+                <div class="hotel-card-image">
+                  <% if room.images.attached? %>
+                    <%= image_tag room.images.first.variant(resize_to_fill: [400, 250]), alt: room.name %>
+                  <% else %>
+                    <div class="hotel-card-placeholder">🛏️</div>
+                  <% end %>
+                  <span class="hotel-card-stars">👥 <%= room.capacity %></span>
+                </div>
+
+                <div class="hotel-card-content">
+                  <h3 class="hotel-card-title"><%= room.name %></h3>
+                  <p class="hotel-card-location">📅 Dispo du <%= room.available_from_day || 1 %> au <%= room.available_to_day || 31 %> du mois</p>
+
+                  <div class="hotel-card-footer">
+                    <div class="hotel-card-rating">
+                      <% if room.amenities.exists?(name: "Accessibilité Handicapés") %>
+                        <span class="rating">♿ Accessible</span>
+                      <% else %>
+                        <span class="no-rating"><%= room.size_sqm %>m²</span>
+                      <% end %>
+                    </div>
+
+                    <div class="hotel-card-price">
+                      <span class="price-from">dès</span>
+                      <span class="price"><%= format_price(room.price_per_night) %></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="room-book-btn">
+                  <%= link_to "Réserver", new_booking_path(room_id: room.id), class: "btn btn-primary btn-block" %>
+                </div>
+              </article>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="empty-state">Aucune chambre disponible.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

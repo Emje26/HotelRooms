@@ -1,0 +1,181 @@
+// Search form styles
+
+.search-form {
+  background: rgba($color-white, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($color-white, 0.3);
+  border-radius: $radius-xl;
+  padding: $spacing-6;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-4;
+    border-radius: $radius-lg;
+  }
+}
+
+.search-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-4;
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: $spacing-3;
+  }
+}
+
+.search-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+
+  @media (max-width: $breakpoint-md) {
+    width: 100%;
+  }
+}
+
+.search-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+}
+
+.search-input {
+  padding: $spacing-3 $spacing-4;
+  border: 2px solid rgba($color-white, 0.3);
+  border-radius: $radius-lg;
+  font-size: $font-size-base;
+  transition: all $transition-fast;
+  width: 100%;
+  background: rgba($color-white, 0.9);
+
+  &:focus {
+    outline: none;
+    border-color: $color-white;
+    background: $color-white;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-2 $spacing-3;
+  }
+}
+
+.search-submit {
+  @media (max-width: $breakpoint-md) {
+    margin-top: $spacing-2;
+  }
+}
+
+// Accessibility checkbox
+.accessibility-checkbox {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2;
+  background: rgba($color-white, 0.2);
+  border-radius: $radius-md;
+
+  .search-checkbox {
+    width: 18px;
+    height: 18px;
+  }
+
+  .accessibility-label {
+    font-size: $font-size-sm;
+    color: $color-white;
+  }
+}
+
+// Dates picker
+.search-field-dates {
+  position: relative;
+}
+
+.dates-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-2;
+  background: $color-white;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    border-color: $color-gray-400;
+  }
+}
+
+.dates-dropdown {
+  position: absolute;
+  top: calc(100% + #{$spacing-2});
+  left: 0;
+  background: $color-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xl;
+  padding: $spacing-4;
+  z-index: $z-dropdown;
+  min-width: 300px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all $transition-fast;
+
+  &.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.dates-dropdown-content {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.date-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.date-label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-gray-600;
+}
+
+.date-input {
+  padding: $spacing-2 $spacing-3;
+  border: 1px solid $color-gray-300;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+}
+
+.date-separator {
+  color: $color-gray-400;
+  font-size: $font-size-lg;
+  padding-top: $spacing-5;
+}
+
+.dates-dropdown-footer {
+  margin-top: $spacing-4;
+  padding-top: $spacing-3;
+  border-top: 1px solid $color-gray-200;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search-submit {
+  flex: 0 0 auto;
+}

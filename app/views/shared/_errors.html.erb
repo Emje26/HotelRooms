@@ -1,0 +1,10 @@
+<% if object&.errors&.any? %>
+  <div class="errors-container">
+    <h4><%= pluralize(object.errors.count, "erreur") %> :</h4>
+    <ul class="errors-list">
+      <% object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

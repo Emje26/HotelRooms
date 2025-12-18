@@ -1,0 +1,135 @@
+<% content_for :title, @room.full_name %>
+
+<section class="page-header">
+  <div class="container">
+    <%= link_to "← #{@hotel.name}", hotel_path(@hotel), class: "back-link" %>
+    <h1><%= @room.name %></h1>
+    <p class="room-type"><%= I18n.t("enums.room.room_type.#{@room.room_type}") %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="room-layout">
+      <!-- Main Content -->
+      <div class="room-main">
+        <!-- Images -->
+        <div class="room-gallery">
+          <% if @room.images.attached? %>
+            <% @room.images.each do |image| %>
+              <%= image_tag image.variant(resize_to_fill: [600, 400]), class: "room-image" %>
+            <% end %>
+          <% else %>
+            <div class="room-placeholder">🛏️</div>
+          <% end %>
+        </div>
+
+        <!-- Description -->
+        <div class="room-description">
+          <h2>Description</h2>
+          <p><%= @room.description || "Chambre confortable avec tout le nécessaire pour un séjour agréable." %></p>
+        </div>
+
+        <!-- Details -->
+        <div class="room-details">
+          <h2>Détails</h2>
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-icon">👥</span>
+              <span class="detail-label">Capacité</span>
+              <span class="detail-value"><%= @room.capacity %> personne<%= @room.capacity > 1 ? 's' : '' %></span>
+            </div>
+            <% if @room.size_sqm.present? %>
+              <div class="detail-item">
+                <span class="detail-icon">📐</span>
+                <span class="detail-label">Surface</span>
+                <span class="detail-value"><%= @room.size_sqm %> m²</span>
+              </div>
+            <% end %>
+            <% if @room.floor.present? %>
+              <div class="detail-item">
+                <span class="detail-icon">🏢</span>
+                <span class="detail-label">Étage</span>
+                <span class="detail-value"><%= @room.floor %><sup>e</sup></span>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- Amenities -->
+        <% if @room.amenities.any? %>
+          <div class="room-amenities">
+            <h2>Équipements</h2>
+            <ul class="amenities-list">
+              <% @room.amenities.each do |amenity| %>
+                <li class="amenity-item">
+                  <span class="amenity-icon"><%= amenity.icon %></span>
+                  <%= amenity.name %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <!-- Similar Rooms -->
+        <% if @similar_rooms.any? %>
+          <div class="similar-rooms">
+            <h2>Chambres similaires</h2>
+            <div class="rooms-grid-small">
+              <% @similar_rooms.each do |room| %>
+                <%= render "rooms/room_card", room: room %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Booking Sidebar -->
+      <aside class="room-sidebar">
+        <div class="booking-card" data-controller="price-calculator">
+          <div class="booking-card-price">
+            <span class="price"><%= format_price(@room.price_per_night) %></span>
+            <span class="unit">/ nuit</span>
+          </div>
+
+          <%= form_with url: new_booking_path, method: :get, class: "booking-form" do |f| %>
+            <%= hidden_field_tag :room_id, @room.id %>
+
+            <div class="form-group">
+              <%= label_tag :check_in, "Arrivée" %>
+              <%= date_field_tag :check_in, params[:check_in] || Date.tomorrow,
+                  min: Date.current,
+                  class: "form-control",
+                  data: { price_calculator_target: "checkIn", action: "change->price-calculator#calculate" } %>
+            </div>
+
+            <div class="form-group">
+              <%= label_tag :check_out, "Départ" %>
+              <%= date_field_tag :check_out, params[:check_out] || (Date.tomorrow + 1),
+                  min: Date.current + 1,
+                  class: "form-control",
+                  data: { price_calculator_target: "checkOut", action: "change->price-calculator#calculate" } %>
+            </div>
+
+            <div class="form-group">
+              <%= label_tag :guests, "Voyageurs" %>
+              <%= number_field_tag :guests, params[:guests] || 1,
+                  min: 1,
+                  max: @room.capacity,
+                  class: "form-control" %>
+            </div>
+
+            <div class="booking-summary" data-price-calculator-target="summary">
+              <div class="summary-row">
+                <span>Prix estimé</span>
+                <span data-price-calculator-target="total">-</span>
+              </div>
+            </div>
+
+            <%= f.submit "Réserver", class: "btn btn-primary btn-block btn-lg" %>
+          <% end %>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

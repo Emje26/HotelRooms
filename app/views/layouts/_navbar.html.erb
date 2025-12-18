@@ -1,0 +1,44 @@
+<nav class="navbar" data-controller="dropdown">
+  <div class="container navbar-container">
+    <div class="navbar-brand">
+      <%= link_to root_path, class: "btn btn-outline" do %>
+        <span class="logo-text" style="color: white;">HotelRooms</span>
+      <% end %>
+    </div>
+
+    <div class="navbar-menu">
+      <ul class="navbar-nav">
+        <li><%= link_to "Hôtels", hotels_path, class: active_link_class(hotels_path) %></li>
+        <li><%= link_to "À propos", about_path, class: active_link_class(about_path) %></li>
+        <li><%= link_to "Contact", contact_path, class: active_link_class(contact_path) %></li>
+      </ul>
+    </div>
+
+    <div class="navbar-actions">
+      <% if logged_in? %>
+        <div class="dropdown" data-dropdown-target="container">
+          <button class="btn btn-outline dropdown-toggle" data-action="click->dropdown#toggle">
+            <%= current_user.initials %>
+          </button>
+          <div class="dropdown-menu" data-dropdown-target="menu">
+            <div class="dropdown-header">
+              <strong><%= current_user.full_name %></strong>
+              <small><%= current_user.email %></small>
+            </div>
+            <div class="dropdown-divider"></div>
+            <%= link_to "Mes réservations", bookings_path, class: "dropdown-item" %>
+            <%= link_to "Mon profil", profile_path, class: "dropdown-item" %>
+            <% if current_user.admin? %>
+              <div class="dropdown-divider"></div>
+              <%= link_to "Administration", admin_root_path, class: "dropdown-item" %>
+            <% end %>
+            <div class="dropdown-divider"></div>
+            <%= link_to "Déconnexion", logout_path, data: { turbo_method: :delete }, class: "dropdown-item" %>
+          </div>
+        </div>
+      <% else %>
+        <%= link_to "Connexion", login_path, class: "btn btn-outline" %>
+      <% end %>
+    </div>
+  </div>
+</nav>

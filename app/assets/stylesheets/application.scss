@@ -1,0 +1,26 @@
+// Main stylesheet entry point
+// Import all partials in order
+
+// Base
+@import "base/variables";
+@import "base/reset";
+@import "base/typography";
+
+// Components
+@import "components/buttons";
+@import "components/forms";
+@import "components/cards";
+@import "components/navbar";
+@import "components/pagination";
+@import "components/modals";
+@import "components/search_form";
+// Layouts
+@import "layouts/header";
+@import "layouts/footer";
+@import "layouts/admin";
+
+// Pages
+@import "pages/home";
+@import "pages/hotels";
+@import "pages/bookings";
+@import "pages/search";

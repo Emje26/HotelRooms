@@ -1,0 +1,102 @@
+<%= render "admin/shared/header", title: "Réservation #{@booking.confirmation_number}" %>
+
+<div class="admin-content">
+  <div class="detail-card">
+    <div class="detail-header">
+      <div class="detail-info">
+        <h2>Réservation <%= @booking.confirmation_number %></h2>
+        <span class="badge badge-<%= @booking.status %> badge-lg">
+          <%= t("booking.status.#{@booking.status}") %>
+        </span>
+      </div>
+      <div class="detail-actions">
+        <% if @booking.pending? %>
+          <%= link_to confirm_admin_booking_path(@booking), method: :patch, class: "btn btn-success" do %>
+            <i class="fas fa-check"></i> Confirmer
+          <% end %>
+        <% end %>
+        <% if @booking.can_cancel? %>
+          <%= link_to cancel_admin_booking_path(@booking), method: :patch, data: { turbo_confirm: "Annuler cette réservation ?" }, class: "btn btn-danger" do %>
+            <i class="fas fa-times"></i> Annuler
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">Date de création</span>
+        <span class="detail-value"><%= @booking.created_at.strftime("%d/%m/%Y à %H:%M") %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Nombre de nuits</span>
+        <span class="detail-value"><%= @booking.nights %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Nombre de voyageurs</span>
+        <span class="detail-value"><%= @booking.guests_count %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Montant total</span>
+        <span class="detail-value"><%= number_to_currency(@booking.total_price, unit: "€", format: "%n %u") %></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-row">
+    <div class="detail-card">
+      <h3>Client</h3>
+      <div class="user-detail">
+        <div class="user-avatar">
+          <%= @booking.user.initials %>
+        </div>
+        <div class="user-info">
+          <strong><%= @booking.user.full_name %></strong>
+          <span class="text-muted"><%= @booking.user.email %></span>
+          <span class="text-muted"><%= @booking.user.phone %></span>
+        </div>
+      </div>
+      <%= link_to "Voir le profil", admin_user_path(@booking.user), class: "btn btn-sm btn-outline mt-3" %>
+    </div>
+
+    <div class="detail-card">
+      <h3>Séjour</h3>
+      <div class="stay-dates">
+        <div class="date-block">
+          <span class="date-label">Arrivée</span>
+          <span class="date-value"><%= @booking.check_in.strftime("%A %d %B %Y") %></span>
+        </div>
+        <div class="date-separator">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="date-block">
+          <span class="date-label">Départ</span>
+          <span class="date-value"><%= @booking.check_out.strftime("%A %d %B %Y") %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <h3>Chambre</h3>
+    <div class="room-detail">
+      <div class="room-info">
+        <h4><%= @booking.room.name %></h4>
+        <p class="text-muted"><%= @booking.room.hotel.name %> - <%= @booking.room.hotel.location %></p>
+        <div class="room-features">
+          <span><%= t("room.type.#{@booking.room.room_type}") %></span>
+          <span><%= @booking.room.capacity %> personnes</span>
+          <span><%= @booking.room.size_sqm %> m²</span>
+        </div>
+      </div>
+    </div>
+    <%= link_to "Voir la chambre", edit_admin_room_path(@booking.room), class: "btn btn-sm btn-outline mt-3" %>
+  </div>
+
+  <% if @booking.special_requests.present? %>
+    <div class="detail-card">
+      <h3>Demandes spéciales</h3>
+      <p><%= @booking.special_requests %></p>
+    </div>
+  <% end %>
+</div>

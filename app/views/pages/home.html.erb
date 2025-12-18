@@ -1,0 +1,27 @@
+<% content_for :title, "Réservez votre chambre d'hôtel" %>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Healty booking</h1>
+      <p>Réserver facilement un hébergement sain et adapté à vos besoins.</p>
+    </div>
+
+    <!-- Search Form -->
+    <%= render "shared/search_form" %>
+  </div>
+</section>
+
+<!-- Destinations Button Section -->
+<section class="hero">
+  <div class="container">
+    <div class="destinations-button-section">
+      <div class="destinations-button-content">
+        <h2>Explorez nos destinations</h2>
+        <p>Découvrez les plus belles villes du monde et réservez votre hébergement idéal</p>
+        <%= link_to "Voir toutes les destinations →", destinations_path, class: "btn btn-primary btn-lg" %>
+      </div>
+    </div>
+  </div>
+</section>

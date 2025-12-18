@@ -1,0 +1,103 @@
+fr:
+  activerecord:
+    models:
+      user: Utilisateur
+      hotel: Hôtel
+      room: Chambre
+      booking: Réservation
+      review: Avis
+      amenity: Équipement
+    attributes:
+      user:
+        email: Email
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        first_name: Prénom
+        last_name: Nom
+        phone: Téléphone
+        role: Rôle
+      hotel:
+        name: Nom
+        description: Description
+        address: Adresse
+        city: Ville
+        country: Pays
+        stars: Étoiles
+      room:
+        name: Nom
+        room_type: Type
+        capacity: Capacité
+        price_per_night: Prix par nuit
+        description: Description
+      booking:
+        check_in: Arrivée
+        check_out: Départ
+        guests_count: Nombre de voyageurs
+        total_price: Prix total
+        status: Statut
+      review:
+        rating: Note
+        title: Titre
+        content: Contenu
+
+  enums:
+    user:
+      role:
+        guest: Client
+        admin: Administrateur
+    room:
+      room_type:
+        single: Simple
+        double: Double
+        twin: Twin
+        suite: Suite
+        family: Familiale
+    booking:
+      status:
+        pending: En attente
+        confirmed: Confirmée
+        cancelled: Annulée
+        completed: Terminée
+
+  views:
+    pagination:
+      previous: "← Précédent"
+      next: "Suivant →"
+
+  flash:
+    booking:
+      created: "Réservation créée avec succès"
+      cancelled: "Réservation annulée"
+    session:
+      created: "Connexion réussie"
+      destroyed: "Déconnexion réussie"
+      invalid: "Email ou mot de passe incorrect"
+    registration:
+      created: "Compte créé avec succès"
+
+  helpers:
+    submit:
+      create: "Créer"
+      update: "Mettre à jour"
+      submit: "Envoyer"
+
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%d %B %Y"
+
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%d %B %Y %H:%M"
+
+  number:
+    currency:
+      format:
+        unit: "€"
+        format: "%n %u"
+        separator: ","
+        delimiter: " "
+        precision: 2

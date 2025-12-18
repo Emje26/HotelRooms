@@ -1,0 +1,41 @@
+<article class="room-card">
+  <div class="room-card-image">
+    <% if room.images.attached? %>
+      <%= image_tag room.images.first.variant(resize_to_fill: [300, 200]), alt: room.name %>
+    <% else %>
+      <div class="room-card-placeholder">🛏️</div>
+    <% end %>
+    <span class="room-card-type"><%= I18n.t("enums.room.room_type.#{room.room_type}") %></span>
+  </div>
+
+  <div class="room-card-content">
+    <h3 class="room-card-title"><%= room.name %></h3>
+
+    <div class="room-card-details">
+      <span class="detail">👥 <%= room.capacity %> pers.</span>
+      <% if room.size_sqm.present? %>
+        <span class="detail">📐 <%= room.size_sqm %> m²</span>
+      <% end %>
+    </div>
+
+    <% if room.amenities.any? %>
+      <div class="room-card-amenities">
+        <% room.amenities.limit(4).each do |amenity| %>
+          <span class="amenity-tag"><%= amenity.name %></span>
+        <% end %>
+        <% if room.amenities.count > 4 %>
+          <span class="amenity-more">+<%= room.amenities.count - 4 %></span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="room-card-footer">
+      <div class="room-card-price">
+        <span class="price"><%= format_price(room.price_per_night) %></span>
+        <span class="unit">/ nuit</span>
+      </div>
+
+      <%= link_to "Voir", room_path(room), class: "btn btn-primary btn-sm" %>
+    </div>
+  </div>
+</article>

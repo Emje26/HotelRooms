@@ -1,0 +1,51 @@
+<% content_for :title, "Mes réservations" %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Mes réservations</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <% if @upcoming_bookings.any? %>
+      <div class="bookings-section">
+        <h2>Réservations à venir</h2>
+        <div class="bookings-list">
+          <% @upcoming_bookings.each do |booking| %>
+            <%= render "bookings/booking_card", booking: booking %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @past_bookings.any? %>
+      <div class="bookings-section">
+        <h2>Réservations passées</h2>
+        <div class="bookings-list">
+          <% @past_bookings.each do |booking| %>
+            <%= render "bookings/booking_card", booking: booking %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @cancelled_bookings.any? %>
+      <div class="bookings-section">
+        <h2>Réservations annulées</h2>
+        <div class="bookings-list">
+          <% @cancelled_bookings.each do |booking| %>
+            <%= render "bookings/booking_card", booking: booking %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @bookings.empty? %>
+      <div class="empty-state">
+        <p>Vous n'avez pas encore de réservations.</p>
+        <%= link_to "Trouver un hôtel", hotels_path, class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>
