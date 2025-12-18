@@ -3,7 +3,7 @@ class HotelsController < ApplicationController
 
   def index
     @hotels = Hotel.active
-                   .includes(:rooms, cover_image_attachment: :blob)
+                   .includes(:rooms, :reviews, cover_image_attachment: :blob)
                    .by_city(params[:city])
                    .by_stars(params[:stars])
 
