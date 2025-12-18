@@ -59,6 +59,9 @@ group :development, :test do
   gem "rubocop", require: false
   gem "rubocop-rails", require: false
   gem "rubocop-rspec", require: false
+
+  # N+1 query detection
+  gem "bullet"
 end
 
 group :development do
@@ -68,6 +71,7 @@ group :development do
   gem "annotate"
   gem "better_errors"
   gem "binding_of_caller"
+  gem "brakeman", require: false
 end
 
 group :test do

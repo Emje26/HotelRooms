@@ -3,7 +3,7 @@ module Admin
     before_action :set_hotel, only: [:show, :edit, :update, :destroy]
 
     def index
-      @pagy, @hotels = pagy(Hotel.order(created_at: :desc))
+      @pagy, @hotels = pagy(Hotel.includes(:rooms).order(created_at: :desc))
     end
 
     def show

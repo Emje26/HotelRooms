@@ -37,4 +37,14 @@ Rails.application.configure do
   config.action_view.annotate_rendered_view_with_filenames = true
 
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # Bullet configuration for N+1 query detection
+  config.after_initialize do
+    Bullet.enable = true
+    Bullet.alert = false          # Disable intrusive JS popups
+    Bullet.bullet_logger = true
+    Bullet.console = true         # Show in browser console instead
+    Bullet.rails_logger = true
+    Bullet.add_footer = true
+  end
 end
